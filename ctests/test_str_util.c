@@ -126,7 +126,7 @@ TEST_UNIT(isStrInLanguage) {
 }
 
 TEST_SUITE(__FILE__) {
-    const unit_test tests[] = {
+    const TEST_UNIT_FN tests[] = {
         TEST_UNIT_REPR(repchar_s),
         TEST_UNIT_REPR(upperCase),
         TEST_UNIT_REPR(isStrInLanguage),

@@ -156,6 +156,14 @@ message(CHECK_START "Run C unit tests")
 if (TESTS)
 	message(CHECK_PASS "yes")
 	enable_testing()
+	set(CACHE{STCUNIT_VERSION}
+			TYPE STRING
+			HELP "STCUNIT version to install"
+			VALUE "2.0.2")
+	set(CACHE{STCUNIT_ARCHIVE_REFTYPE}
+			TYPE STRING
+			HELP "heads (i.e. branches) or refs (i.e. tags)"
+			VALUE "tags")
 
 	add_subdirectory(ctests)
 else()

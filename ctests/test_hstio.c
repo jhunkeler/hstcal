@@ -1144,7 +1144,7 @@ TEST_UNIT(get_numeric) {
 }
 
 TEST_SUITE(__FILE__) {
-    const unit_test tests[] = {
+    const TEST_UNIT_FN tests[] = {
         TEST_UNIT_REPR(macro_Pix),
         TEST_UNIT_REPR(macro_PixColumnMajor),
         TEST_UNIT_REPR(macro_PPixColumnMajor),

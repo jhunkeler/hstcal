@@ -336,7 +336,7 @@ TEST_UNIT(c_tbaptt) {
 }
 
 TEST_SUITE(__FILE__) {
-    const unit_test tests[] = {
+    const TEST_UNIT_FN tests[] = {
         TEST_UNIT_REPR(c_imtopen),
         TEST_UNIT_REPR(c_imtlen),
         TEST_UNIT_REPR(c_imtrew),

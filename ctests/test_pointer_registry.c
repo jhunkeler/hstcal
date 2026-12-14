@@ -220,7 +220,7 @@ TEST_UNIT(newAndZero) {
 }
 
 TEST_SUITE(__FILE__) {
-    const unit_test tests[] = {
+    const TEST_UNIT_FN tests[] = {
         TEST_UNIT_REPR(newPtrRegister),
         TEST_UNIT_REPR(initPtrRegister),
         TEST_UNIT_REPR(addPtr),

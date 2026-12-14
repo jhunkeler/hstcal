@@ -108,7 +108,7 @@ TEST_UNIT(its_checking_on_screen_output_manually) {
 }
 
 TEST_SUITE(__FILE__) {
-    const unit_test tests[] = {
+    const TEST_UNIT_FN tests[] = {
         TEST_UNIT_REPR(its_true),
         TEST_UNIT_REPR(its_false),
         TEST_UNIT_REPR(its_always_false),

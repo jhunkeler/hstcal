@@ -7,12 +7,12 @@ static const struct TrlBuf trlbuf_uninitialized = {0};
 // All test functions start off with a fresh GLOBAL trlbuf
 static int setup_trl() {
     if (InitTrlBuf()) {
-        TEST_MSG(stderr, TEST_TERM_COLOR_BOLD TEST_TERM_COLOR_BRIGHT_RED, "\n", "Unable to initialize trlbuf\n");
+        fprintf(stderr, STCUNIT__TERM_COLOR_BOLD STCUNIT__TERM_COLOR_BRIGHT_RED "Unable to initialize trlbuf\n" STCUNIT__TERM_COLOR_RESET);
         return 1;
     }
     const int init_actually_failed = memcmp(&trlbuf, &trlbuf_uninitialized, sizeof(trlbuf)) == 0;
     if (init_actually_failed) {
-        TEST_MSG(stderr, TEST_TERM_COLOR_BOLD TEST_TERM_COLOR_BRIGHT_RED, "\n", "InitTrlBuf returned 0, but trlbuf is not properly initialized\n");
+        fprintf(stderr, STCUNIT__TERM_COLOR_BOLD STCUNIT__TERM_COLOR_BRIGHT_RED "InitTrlBuf returned 0, but trlbuf is not properly initialized\n" STCUNIT__TERM_COLOR_RESET);
         return 1;
     }
 
@@ -24,7 +24,7 @@ static int teardown_trl() {
     CloseTrlBuf(&trlbuf);
     const int close_actually_failed = memcmp(&trlbuf, &trlbuf_uninitialized, sizeof(trlbuf)) == 0;
     if (close_actually_failed) {
-        TEST_MSG(stderr, TEST_TERM_COLOR_BOLD TEST_TERM_COLOR_BRIGHT_RED, "\n", "CloseTrlBuf called, but trlbuf is not properly deinitialized\n");
+        fprintf(stderr, STCUNIT__TERM_COLOR_BOLD STCUNIT__TERM_COLOR_BRIGHT_RED "CloseTrlBuf called, but trlbuf is not properly deinitialized\n" STCUNIT__TERM_COLOR_RESET);
         return 1;
     }
 
@@ -291,7 +291,7 @@ TEST_SUITE(__FILE__) {
     TEST_SUITE_SET_FIXTURE_SETUP(setup_trl);
     TEST_SUITE_SET_FIXTURE_TEARDOWN(teardown_trl);
 
-    const unit_test tests[] = {
+    const TEST_UNIT_FN tests[] = {
         TEST_UNIT_REPR(InitTrlBuf),
         TEST_UNIT_REPR(InitTrlFile),
         TEST_UNIT_REPR(WriteTrlFile),

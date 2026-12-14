@@ -5,9 +5,11 @@
 
 TEST_UNIT(timestamp) {
     const char *filename = "capture.txt";
+    TEST_CAPTURE_OUTPUT_START(filename);
     InitTrlBuf();
     TimeStamp("Generic Conversion Complete", "N2RUSG54B");
-    TEST_REDIRECT_SAVE(&TEST_LOCAL_REDIRECT, filename);
+    TEST_CAPTURE_OUTPUT_STOP();
+
     FILE *fp = fopen(filename, "rb");
     if (!fp) {
         TEST_THROW_ERROR("Unable to open log capture file: %s", filename);
@@ -40,7 +42,7 @@ TEST_UNIT(timestamp) {
 }
 
 TEST_SUITE(__FILE__) {
-    const unit_test tests[] = {
+    const TEST_UNIT_FN tests[] = {
         TEST_UNIT_REPR(timestamp),
     };
 
