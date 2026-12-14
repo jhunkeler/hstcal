@@ -1,11 +1,3 @@
-set(CACHE{STCUNIT_VERSION}
-        TYPE STRING
-        HELP "STCUNIT version to install"
-        VALUE "1.1.0")
-set(CACHE{STCUNIT_ARCHIVE_REFTYPE}
-        TYPE STRING
-        HELP "heads (i.e. branches) or refs (i.e. tags)"
-        VALUE "tags")
 set(STCUNIT_ARCHIVE ${STCUNIT_VERSION}.tar.gz)
 set(STCUNIT_DIR stcunit-${STCUNIT_VERSION})
 set(STCUNIT_DEST ${CMAKE_BINARY_DIR}/ctests)
